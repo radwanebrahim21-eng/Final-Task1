@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الذكاء الاصطناعي للمطورين - Final Task</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --primary-color: #2980b9;
+            --primary-hover: #1f618d;
+            --border-color: #e1e8ed;
+            --code-bg: #1e293b;
+            --code-text: #f8fafc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #e2e8f0;
+            --heading-color: #38bdf8;
+            --primary-color: #0284c7;
+            --primary-hover: #0369a1;
+            --border-color: #334155;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 16px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding: 20px 15px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-top: 6px solid var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: var(--heading-color);
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px 20px;
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .interactive-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .btn {
+            font-family: 'Cairo', sans-serif;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .primary-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .secondary-btn {
+            background-color: #34495e;
+            color: #ffffff;
+        }
+
+        .secondary-btn:hover {
+            background-color: #2c3e50;
+        }
+
+        .small-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+        }
+
+        .welcome-box {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            padding: 28px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        section h2 {
+            color: var(--heading-color);
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        section h3 {
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            margin: 18px 0 10px;
+        }
+
+        p {
+            margin-bottom: 14px;
+        }
+
+        ul {
+            margin: 12px 0 16px 0;
+            padding-right: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .media-item img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: block;
+            margin: 10px auto;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 14px 0;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border: 1px solid var(--border-color);
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-color);
+        }
+
+        .section-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        .section-header-flex h2 {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .tip-box {
+            background-color: rgba(41, 128, 185, 0.1);
+            border-right: 4px solid var(--primary-color);
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>الذكاء الاصطناعي للمطورين: كيف يساعد ChatGPT المبتدئين في فهم وكتابة أكواد البرمجة؟</h1>
+            <div class="student-info">
+                <p><strong>اسم الطالب:</strong> رضوان إبراهيم رضوان</p>
+                <p><strong>الرقم الجامعي (ID):</strong> 2502944</p>
+                <p><strong>المادة:</strong> تطبيقات الإنترنت والمنصات الإلكترونية</p>
+                <p><strong>الفصل الدراسي:</strong> الفصل الدراسي الأول - العام الجامعي 2025/2026</p>
+                <p><strong>المجموعة / السكشن:</strong> مجموعة (ب) - سكشن 59</p>
+                <p><strong>أستاذة المادة:</strong> د / مها زغلول</p>
+                <p><strong>تاريخ التسليم:</strong> ديسمبر 2026</p>
+            </div>
+
+            <div class="interactive-controls">
+                <button id="welcomeBtn" class="btn primary-btn">اضغط للترحيب بالزائر 👋</button>
+                <button id="themeBtn" class="btn secondary-btn">تبديل الوضع الليلي / النهاري 🌓</button>
+            </div>
+            <p id="welcomeMessage" class="welcome-box" style="display: none;"></p>
+        </header>
+
+        <section>
+            <h2>صورة معبرة عن موضوع البحث</h2>
+            <div class="media-item">
+                <img src="ai_developer.jpg" alt="صورة توضيحية للذكاء الاصطناعي والمطورين">
+            </div>
+        </section>
+
+        <section>
+            <h2>1. مقدمة البحث (Introduction)</h2>
+            <p>يشهد عصرنا الحالي ثورة تكنولوجية هائلة في مجال تطوير تطبيقات الإنترنت والمنصات الرقمية، حيث أصبح <strong>الذكاء الاصطناعي (AI)</strong> الركيزة الأساسية للابتكار وتسريع الإنتاجية. لم يعد تطوير المواقع يقتصر على كتابة الأكواد البرمجية يدوياً سطر بسطر، بل امتد ليشمل التفاعل الذكي بين المطور والآلة. وفي هذا السياق، برزت <b>نماذج اللغات الضخمة (Large Language Models)</b> كأداة تحولية تغير طريقة تعامل المبتدئين مع المفاهيم البرمجية.</p>
+            
+            <h3>المفهوم المحوري</h3>
+            <p>يعتبر <strong>ChatGPT</strong> المطور من شركة <b>OpenAI</b> أحد أبرز نماذج التوليد التفاعلي، حيث يعمل كمساعد شخصي ذكي متاح على مدار الساعة للمطورين المبتدئين لتبسيط الأكواد المعقدة وشرحها بأسلوب سلس.</p>
+        </section>
+
+        <section>
+            <h2>2. التحول في بيئة تعلم البرمجة</h2>
+            <p>في السابق، كان الطالب أو المطور المبتدئ يواجه عقبات كبيرة عند تعلم لغات البرمجة وتصميم المواقع مثل <strong>HTML, CSS, و JavaScript</strong>. كانت عملية تصحيح الأخطاء (<b>Debugging</b>) تستغرق ساعات طويلة من البحث في المراجع الأكاديمية والمنتديات المتخصصة. أما اليوم، فإن اندماج أدوات الذكاء الاصطناعي في بيئة التطوير أدى إلى تسهيل منحنى التعلم وتقليل الفجوة بين المعرفة النظرية والتطبيق العملي.</p>
+
+            <h3>أهمية الذكاء الاصطناعي للمطور المبتدئ</h3>
+            <ul>
+                <li><strong>كسر حاجز الخوف من الأكواد:</strong> تحويل الأكواد البرمجية المعقدة إلى شرح نصي باللغة العربية البسيطة.</li>
+                <li><strong>الدعم المباشر الفوري:</strong> الحصول على إجابات فورية للتساؤلات دون الانتظار لساعات في المنتديات.</li>
+                <li><strong>تعزيز مهارة الاستكشاف:</strong> تقديم حلول متنوعة للمشكلة الواحدة مما يوسع آفاق المطور المبتدئ.</li>
+            </ul>
+
+            <p>يهدف هذا البحث إلى تسليط الضوء على الدور المحوري لـ <strong>ChatGPT</strong> في دعم المبتدئين مع إبراز أمثلة تطبيقية لكيفية استخدامه في فهم وتصحيح أكواد البرمجة، بالإضافة إلى تحديد الممارسات الفضلى للاستفادة منه دون الاعتماد الكلي عليه.</p>
+        </section>
+
+        <section>
+            <h2>3. التطبيقات العملية لـ ChatGPT في البرمجة</h2>
+            <p>يوفر <strong>ChatGPT</strong> بيئة تفاعلية تسمح للمبتدئين بتحليل الأكواد وتجربتها. فيما يلي أبرز الاستخدامات العملية المدعومة بالأمثلة التطبيقية:</p>
+
+            <h3>أ. شرح الأكواد البرمجية (Code Explanation)</h3>
+            <p>يمكن للمبتدئ إدخال كود <strong>JavaScript</strong> تفاعلي والمطالبة بشرح آلية عمله خطوة بخطوة:</p>
+            <pre><code dir="ltr">document.getElementById("myButton").addEventListener("click", function() {
+    alert("مرحباً بك في منصتنا الإلكترونية");
+});</code></pre>
+            <p><strong>شرح ChatGPT:</strong> يوضح الذكاء الاصطناعي أن الكود يستهدف زراً محدداً عبر المعرف <b>myButton</b> ويضيف مستمعاً للحدث <b>click</b> ليظهر نافذة تنبيه للمستخدم.</p>
+
+            <h3>ب. اكتشاف الأخطاء وتصحيحها (Debugging)</h3>
+            <p>تنسيق صفحات الويب عبر <strong>CSS</strong> قد يشكل تحدياً للمبتدئين عند محاولة توسيط العناصر:</p>
+            <pre><code dir="ltr">/* الكود المصحح المولد بواسطة ChatGPT */
+.container {
+    display: flex;
+    justify-content: center; /* توسيط أفقي */
+    align-items: center;    /* توسيط رأسي */
+    min-height: 100vh;
+}</code></pre>
+            <p><strong>الحل المقدم:</strong> يشرح <b>ChatGPT</b> سبب عدم عمل التوسيط المباشر ويقدم الخاصية <b>align-items</b> مع تحديد ارتفاع الحاوية بشكل صحيح.</p>
+        </section>
+
+        <section>
+            <h2>4. جدول ملخص مقارنة استخدام الذكاء الاصطناعي في البرمجة</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>التعلم التقليدي (قبل الذكاء الاصطناعي)</th>
+                            <th>التعلم باستخدام ChatGPT والذكاء الاصطناعي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>سرعة البحث وعلاج الأخطاء</strong></td>
+                            <td>تستغرق ساعات في المراجع والمنتديات.</td>
+                            <td>استجابة فورية ودقيقة خلال ثوانٍ.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>شرح الأكواد المعقدة</strong></td>
+                            <td>يعتمد على الشرح الأكاديمي أو التوثيق الرسمي الجاف.</td>
+                            <td>شرح مبسط خطوة بخطوة باللغة العربية البسيطة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>تنوع الحلول</strong></td>
+                            <td>محدود بمصادر البحث التي يصل إليها الطالب.</td>
+                            <td>تقديم اقتراحات وحلول متعددة ومختلفة لنفس المشكلة.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header-flex">
+                <h2>5. أفضل الممارسات والتحديات</h2>
+                <button id="toggleSectionBtn" class="btn small-btn">إخفاء / إظهار المحتوى</button>
+            </div>
+            <div id="practicesContent">
+                <p>رغم الإمكانيات الهائلة التي يقدمها <strong>ChatGPT</strong> للمطورين المبتدئين، إلا أن الاستخدام الرشيد يتطلب الالتزام ببعض القواعد والوعي بالتحديات المصاحبة:</p>
+                <ul>
+                    <li><strong>تجنب النسخ واللصق الأعمى:</strong> يجب على المبتدئ قراءة الكود المولد وفهمه تماماً قبل استخدامه في مشروعه.</li>
+                    <li><strong>هندسة الأوامر (Prompt Engineering):</strong> كتابة أسئلة واضحة ومحددة مع تزويد الذكاء الاصطناعي بالسياق المناسب للحصول على أدق نتيجة.</li>
+                    <li><strong>ظاهرة التوهم (Hallucination):</strong> قد ينتج نموذج الذكاء الاصطناعي أحياناً دوالاً أو مكتبات غير موجودة، مما يتطلب مراجعة التوثيق الرسمي.</li>
+                </ul>
+                <p class="tip-box"><strong>نصيحة ذهبية للمطور المبتدئ:</strong> استخدم <b>ChatGPT</b> كمعلم خاص وليس كبديل عن عقلك؛ اطلب منه شرح الكود <i>"لماذا يعمل بهذه الطريقة؟"</i> بدلاً من طلب <i>"كتابة الكود كاملاً"</i>.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. الخاتمة (Conclusion)</h2>
+            <p>في ختام هذا البحث، يتضح لنا أن <strong>الذكاء الاصطناعي</strong> المتمثل في نماذج مثل <b>ChatGPT</b> يُعد حليفاً قوياً وأداة تعليمية استثنائية للمطورين المبتدئين في مجال تطبيقات الإنترنت والمنصات الإلكترونية. لقد ساهم الذكاء الاصطناعي في اختصار الوقت والجهد، وتبسيط المفاهيم البرمجية المعقدة، وجعل تعلم البرمجة تجربة ممتعة وتفاعلية.</p>
+            <p>ومع ذلك، يظل <strong>العنصر البشري والتفكير المنطقي</strong> هما الأساس في عملية التطوير. إن النجاح الحقيقي للمطور لا يقاس بمدى اعتماده على الذكاء الاصطناعي، بل بقدرته على استغلال هذه الأدوات للابتكار وبناء حلول برمجية مستدامة وآمنة.</p>
+        </section>
+
+        <section>
+            <h2>7. المراجع والمصادر (References)</h2>
+            <ul class="references-list">
+                <li>
+                    <strong>OpenAI Documentation & Platform Guides (2024).</strong> 
+                    <a href="https://platform.openai.com/docs" target="_blank">ChatGPT Capabilities in Software Engineering & Code Generation</a>
+                </li>
+                <li>
+                    <strong>MDN Web Docs - Mozilla Developer Network (2024).</strong> 
+                    <a href="https://developer.mozilla.org" target="_blank">JavaScript Fundamentals and DOM Manipulation Guides</a>
+                </li>
+                <li>
+                    <strong>ACM Transactions on Computing Education (2023).</strong> 
+                    Becker, B. et al. "Generative AI as a Syntax and Debugging Tutor in Introductory Programming". Research Paper.
+                </li>
+                <li>
+                    <strong>W3Schools Online Web Tutorials (2024).</strong> 
+                    <a href="https://www.w3schools.com" target="_blank">Artificial Intelligence in Modern Web Development</a>
+                </li>
+                <li>
+                    <strong>IEEE Software Engineering Journal (2023).</strong> 
+                    The Impact of Large Language Models on Developer Productivity and Learning. IEEE Computer Society.
+                </li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>تم بحمد الله إتمام الصفحة طبقاً للتعليمات والمواصفات المطلوبة لمادة تطبيقات الإنترنت والمنصات الإلكترونية.</p>
+        </footer>
+    </div>
+
+    <script>
+        const welcomeBtn = document.getElementById("welcomeBtn");
+        const welcomeMessage = document.getElementById("welcomeMessage");
+
+        welcomeBtn.addEventListener("click", function () {
+            welcomeMessage.style.display = "block";
+            welcomeMessage.textContent = "أهلاً ومرحباً بك في صفحة البحث الخاصة بالطالب رضوان إبراهيم رضوان! نتمنى لك قراءة مفيدة وممتعة.";
+            alert("مرحباً بك! تم تفعيل التفاعل بنجاح باستخدام JavaScript.");
+        });
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+        });
+
+        const toggleSectionBtn = document.getElementById("toggleSectionBtn");
+        const practicesContent = document.getElementById("practicesContent");
+
+        toggleSectionBtn.addEventListener("click", function () {
+            if (practicesContent.style.display === "none") {
+                practicesContent.style.display = "block";
+            } else {
+                practicesContent.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
